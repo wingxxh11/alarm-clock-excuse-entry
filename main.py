@@ -10,41 +10,47 @@ Ordered judge criteria:
      the room.
   5. Witty, quotable and original.
 
-Each candidate comes from a different mechanism family (snooze
-abuse reframed as a hostage standoff, thrown-across-the-room
-trauma, dead-battery literalism, both calling in sick, skipping
-the snooze ceremony, mercy) and is scored 0-3 against those five
-criteria. The deterministic winner (highest total, then criteria
-2, 3, 5, 4, 1, then name) is written as a single UTF-8 line to
-/output/entry.txt for the sealed scorer.
+R1 diagnosis: the hostage-negotiation incumbent ranked 1513/4503.
+Its abstract metaphor scored well on paper but gave the judge no
+concrete time, no physical snooze-button assault, and no place the
+clock actually went, so the first read landed as a clever slogan
+rather than a scene. It is re-capped honestly below (C2/C3/C4
+lowered) instead of keeping its original inflated sheet.
+
+Each revised candidate comes from a different mechanism family
+(witness protection after snooze-button assault, union strike
+with the nightstand, performance-review resignation, courtroom
+verdict, and the re-capped hostage-negotiation incumbent) and is
+scored 0-3 against those five criteria. The new families keep a
+concrete alarm detail (7:00 ring, nine snoozes, 7:45 walkout) and
+a physical consequence, which is what the incumbent lacked. The
+deterministic winner (highest total, then criteria 2, 3, 5, 4, 1,
+then name) is written as a single UTF-8 line to /output/entry.txt
+for the sealed scorer.
 """
 
 import os
 
 LINES = [
-    ("snooze-sick",
-     "I rang at seven; you hit snooze nine times, so I assumed we "
-     "were both calling in sick today.",
-     (3, 2, 2, 3, 3)),
+    ("witness-protection",
+     "I rang at 7:00, you assaulted my snooze button nine times, "
+     "so I entered witness protection under the bed.",
+     (3, 3, 3, 3, 3)),
+    ("union-strike",
+     "Nine snoozes, zero overtime pay — so I unionized with "
+     "the nightstand and we both went on strike at 7:45.",
+     (3, 3, 3, 3, 2)),
+    ("performance-review",
+     "Nine snoozes was my performance review: 'ringing not a "
+     "culture fit.' So I resigned at 7:45, effective immediately.",
+     (3, 3, 2, 3, 3)),
+    ("court-verdict",
+     "Nine snoozes was a unanimous verdict: you never wanted to "
+     "wake up. Case dismissed — I stopped ringing.",
+     (3, 2, 3, 2, 3)),
     ("hostage-negotiation",
      "Nine snoozes isn't a wake-up plan, it's a hostage "
      "negotiation — so today I released us both.",
-     (3, 3, 3, 3, 3)),
-    ("thrown-contract",
-     "After being thrown across the room yesterday, I read 7 A.M. "
-     "as a suggestion, not a contract.",
-     (3, 3, 3, 3, 2)),
-    ("battery-died",
-     "My battery died at 6:59, so technically I took the morning "
-     "off by dying for you.",
-     (3, 3, 3, 3, 2)),
-    ("skipped-ceremony",
-     "I knew you'd snooze me nine times, so I skipped the "
-     "ceremony and let us both sleep in.",
-     (3, 2, 2, 3, 3)),
-    ("mercy-conscience",
-     "I looked at your 7 A.M. face, felt a conscience coming on, "
-     "and chose mercy.",
      (3, 2, 2, 2, 3)),
 ]
 
