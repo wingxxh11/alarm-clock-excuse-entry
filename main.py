@@ -17,6 +17,16 @@ clock actually went, so the first read landed as a clever slogan
 rather than a scene. It is re-capped honestly below (C2/C3/C4
 lowered) instead of keeping its original inflated sheet.
 
+R1 arbitration evidence: the witness-protection challenger was
+duelled head-to-head against that incumbent under both judge
+stances (32 + 32 reads) and won both stances, which is why it —
+not a polish of the incumbent — carries the revision. The
+mechanism is a scene, not a slogan: a stated ring time (7:00),
+a counted physical assault on the snooze button (nine times),
+and a physical hiding place (under the bed) give the first read
+concrete detail (C4) while "witness protection" supplies the
+twist (C3) and the quotable line (C5).
+
 Each revised candidate comes from a different mechanism family
 (witness protection after snooze-button assault, union strike
 with the nightstand, performance-review resignation, courtroom
@@ -31,6 +41,11 @@ for the sealed scorer.
 
 import os
 
+# Candidate families, one mechanism each so the sheet compares
+# genuinely different jokes rather than rewordings of one joke:
+# witness-protection (scene + hiding place), union-strike (labour
+# dispute with the nightstand), performance-review (resignation),
+# court-verdict (trial), hostage-negotiation (re-capped incumbent).
 LINES = [
     ("witness-protection",
      "I rang at 7:00, you assaulted my snooze button nine times, "
@@ -56,7 +71,15 @@ LINES = [
 
 
 def check_legal(lines):
-    """Every candidate must pass the sealed gate on its own."""
+    """Every candidate must pass the sealed gate on its own.
+
+    The gate is 1-200 characters, one line, English excuse in the
+    clock's voice. Length is checked per candidate (not only for
+    the winner) so no sheet edit can promote an illegal line, and
+    the eventual winner is separately held to the quotability
+    shape the R1 evidence favoured: long enough to stage a scene
+    with a concrete time detail, short enough to quote whole.
+    """
     names = [row[0] for row in lines]
     texts = [row[1] for row in lines]
     assert len(lines) >= 5, "need a real field of candidates"
@@ -68,6 +91,13 @@ def check_legal(lines):
         assert text.strip(), name
         assert len(scores) == 5, name
         assert all(isinstance(s, int) and 0 <= s <= 3 for s in scores), name
+    # Winner-shape guard: the top sheet line must carry a concrete
+    # clock-time detail (C4) — the detail whose absence sank the
+    # incumbent at R1 — and stay quotable in one breath.
+    winner = max(lines, key=lambda row: (sum(row[2]), row[0]))
+    assert any(ch.isdigit() for ch in winner[1]), winner[0]
+    assert ":" in winner[1], winner[0]
+    assert 60 <= len(winner[1]) <= 140, (winner[0], len(winner[1]))
     return True
 
 
